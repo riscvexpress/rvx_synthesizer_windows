@@ -99,10 +99,10 @@
   .bigdata_bss :
 	{
 		. = ALIGN("${DATA_ALIGN_SIZE}");
+		_cacheable_end_ = .;
 		_bigdata_bss_start_ = .;
 		*(.bigdata_bss)
 		_bigdata_bss_end_ = .;
-		_cacheable_end_ = NEXT("${DATA_ALIGN_SIZE}");
 	} >"${SINGLE_WRITE_MEMORY_REGION}"
 
 	.bigdata :
