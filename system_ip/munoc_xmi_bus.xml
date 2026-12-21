@@ -1,0 +1,123 @@
+<?xml version="1.0" ?>
+<rvx>
+  <dec_ip>
+    <name>munoc_xmi_bus</name>
+    <hdl_name>MUNOC_XMI_BUS</hdl_name>
+    <def_parameter>
+      <name>BW_ADDR</name>
+      <value>32</value>
+    </def_parameter>
+    <def_parameter>
+      <name>BW_DATA</name>
+      <value>32</value>
+    </def_parameter>
+    <def_parameter>
+      <name>RCV_BW_LPI_BURDEN</name>
+      <value>1</value>
+    </def_parameter>
+    <def_parameter>
+      <name>NUM_MASTER</name>
+      <value>2</value>
+    </def_parameter>
+    <def_parameter>
+      <name>NUM_SLAVE</name>
+      <value>2</value>
+    </def_parameter>
+    <def_parameter>
+      <name>POLICY</name>
+      <value>`GRANTER_POLICY_FIXED</value>
+    </def_parameter>
+
+    <signal>
+      <name>clk</name>
+      <width>1</width>
+      <port>input</port>
+    </signal>
+
+    <signal>
+      <name>rstnn</name>
+      <width>1</width>
+      <port>input</port>
+    </signal>
+
+    <reset_property>
+      <id>rstnn</id>
+      <type>asynch</type>
+      <type>negative</type>
+      <group>3</group>
+    </reset_property>
+
+    <core>
+      <sync>clk</sync>
+      <init>rstnn</init>
+    </core>
+
+    <!-- slave i is selected when start_addr_list[i] <= addr <= last_addr_list[i] -->
+    <signal>
+      <name>start_addr_list</name>
+      <width>BW_ADDR*NUM_SLAVE</width>
+      <port>input</port>
+    </signal>
+
+    <signal>
+      <name>last_addr_list</name>
+      <width>BW_ADDR*NUM_SLAVE</width>
+      <port>input</port>
+    </signal>
+
+    <!-- NUM_MASTER xmi receivers -> arbiter -> decoder -> NUM_SLAVE xmi senders, the MSB NUM_MASTER bits of the slave side burden indicate the master -->
+    <interface>
+      <name>slave</name>
+      <library_name>xmi</library_name>
+      <hdl_prefix></hdl_prefix>
+      <role>receiver</role>
+      <comm_type>special</comm_type>
+      <array>NUM_MASTER</array>
+      <parameter>
+        <id>bw_addr</id>
+        <value>BW_ADDR</value>
+      </parameter>
+      <parameter>
+        <id>bw_data</id>
+        <value>BW_DATA</value>
+      </parameter>
+      <parameter>
+        <id>has_burden</id>
+        <value>1</value>
+      </parameter>
+      <parameter>
+        <id>bw_burden</id>
+        <value>RCV_BW_LPI_BURDEN</value>
+      </parameter>
+      <sync>clk</sync>
+      <init>rstnn</init>
+    </interface>
+
+    <interface>
+      <name>master</name>
+      <library_name>xmi</library_name>
+      <hdl_prefix></hdl_prefix>
+      <role>sender</role>
+      <comm_type>special</comm_type>
+      <array>NUM_SLAVE</array>
+      <parameter>
+        <id>bw_addr</id>
+        <value>BW_ADDR</value>
+      </parameter>
+      <parameter>
+        <id>bw_data</id>
+        <value>BW_DATA</value>
+      </parameter>
+      <parameter>
+        <id>has_burden</id>
+        <value>1</value>
+      </parameter>
+      <parameter>
+        <id>bw_burden</id>
+        <value>RCV_BW_LPI_BURDEN+NUM_MASTER</value>
+      </parameter>
+      <sync>clk</sync>
+      <init>rstnn</init>
+    </interface>
+  </dec_ip>
+</rvx>

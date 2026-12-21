@@ -1,4 +1,5 @@
 import math
+import re
 
 def get_tab(num):
   return '\t' * num
@@ -35,6 +36,10 @@ def get_percore_name(original:str, index:int):
   return f'{original}_{id2str(index)}'
 
 def get_partial_access(list_variable_name, element_size, index):
+  element_size = str(element_size)
+  # an expression such as A+5 must be enclosed, otherwise A+5*(i+1)-1
+  if not re.fullmatch(r'`?\w+', element_size.strip()):
+    element_size = '({0})'.format(element_size)
   return '{0}[{1}*({2}+1)-1 -:{1}]'.format(list_variable_name,element_size,index)
 
 def is_integer(text):

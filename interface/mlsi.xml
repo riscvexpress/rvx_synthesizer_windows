@@ -16,6 +16,11 @@
     </def_parameter>
 
     <def_parameter>
+      <name>buffer_para</name>
+      <value>0</value>
+    </def_parameter>
+
+    <def_parameter>
       <name>bw_lpi_burden</name>
       <value>1</value>
     </def_parameter>

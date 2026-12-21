@@ -34,7 +34,7 @@ module "${MODULE_NAME}"
 localparam CAPACITY = "${CAPACITY}";  // in bytes
 localparam BW_ADDR = "${BW_ADDR}";
 localparam BW_DATA = "${BW_DATA}";
-localparam BW_LPI_BURDEN = `REQUIRED_BW_OF_SLAVE_TID;
+localparam BW_LPI_BURDEN = "${BW_LPI_BURDEN}";
 localparam CELL_SIZE = "${CELL_SIZE}";  // in bytes
 localparam CELL_WIDTH = "${CELL_WIDTH}"; // MUST greater than or equal to BW_DATA
 

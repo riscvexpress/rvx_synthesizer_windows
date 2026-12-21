@@ -49,7 +49,6 @@ if __name__ == '__main__':
   hwlib_basic_list = ('timer','plic','fuse_box','florian','adc','c2c','extinput_backend','offchip_mram','ethernet_mac_lite')
   hwlib_special_list = ('jpeg_encoder','jpegls_encoder','sdram','edge_video_system','vta','hbc1')
   hwlib_exception_list = ((('led_checker',),'peripheral/checker'),
-                          (('tcaching',),'peripheral/tcu'),
                           (('i2s',),'peripheral/i2s_master'),
                           (('dma','traffic_generator',),'peripheral/dma')
                          )
